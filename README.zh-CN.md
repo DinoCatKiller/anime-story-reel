@@ -20,7 +20,7 @@
 
 ```
 故事
-  └─ anime-story-reel      盘点 → 配模型 → 写提示词 → 出图审批
+  └─ anime-story-reel      盘点 → 绑定决策 → 配模型 → 写提示词 → 出图审批
        ├─ gpt-image-2      生成 / 修改人物与场景
        ├─ rembg（本地）     抠掉人物背景
        ├─ motion-showreel  建项目 → 风格帧 → 时间轴 → 预览 → MP4
@@ -41,7 +41,7 @@
 - 可选：`rembg`（Python 3.11–3.13），用于本地抠图
 - 可选：[`svg-live2d`](https://github.com/YYY-ZSJ/svg-live2d)，用于 B 档
 
-如果人物和场景全部是本地文件，完全不需要图像模型。
+如果人物和场景全部是本地文件，完全不需要图像模型——除非你选择给某个没有立绘的角色绑骨架；这张立绘会在你同意后才用图像模型生成。
 
 ## 安装
 
@@ -77,6 +77,7 @@ cp -r anime-story-reel/skills/* ~/.skills/          # 或 .claude/skills/ 等
 - 密钥只写 `.gateway.env`（已在 `.gitignore` 中），不会进 `brief.md`、`models.json` 或聊天记录。
 - 生成图与抠图结果按 `v1`、`v2`… 版本记录在 `<project>/qa/approvals.jsonl`。
 - 不会擅自下载或复制 `svg-live2d`；进 B 档前会先问。
+- B 档按角色逐个选：每片都会问哪些角色做立绘 + 绑骨架，记入 `qa/rig-plan.json`，之后可增删。判据见 [`skills/anime-story-reel/references/rig-decision.md`](./skills/anime-story-reel/references/rig-decision.md)。
 - 想固定版本，可用 `skills` CLI 的 tag URL，和其他技能仓库一样。
 
 ## 来源说明

@@ -20,7 +20,7 @@
 
 ```
 story
-  └─ anime-story-reel      inventory → model setup → prompts → image approval
+  └─ anime-story-reel      inventory → rig choice → model setup → prompts → image approval
        ├─ gpt-image-2      generate / edit characters and scenes
        ├─ rembg (local)    cut out background characters
        ├─ motion-showreel  scaffold → style frames → timeline → preview → MP4
@@ -41,7 +41,7 @@ The full workflow, hard rules and QA gates live in [`skills/anime-story-reel/SKI
 - Optional: `rembg` with Python 3.11–3.13 for local cutout
 - Optional: [`svg-live2d`](https://github.com/YYY-ZSJ/svg-live2d) for tier B
 
-If every character and scene is a local file, no image model is needed at all.
+If every character and scene is a local file, no image model is needed — except when you choose to bind a character that has no standee; that standee is generated with the image model only after you approve it.
 
 ## Install
 
@@ -77,6 +77,7 @@ Then ask for a story short:
 - API keys go into `.gateway.env`, which is git-ignored. They are never written into `brief.md`, `models.json` or chat.
 - Generated images and cutouts are versioned as `v1`, `v2`, … in `<project>/qa/approvals.jsonl`.
 - `svg-live2d` is never downloaded or copied without permission; tier B asks first.
+- Tier B is opt-in per character: every film asks which characters get a standee and a skeleton, records it in `qa/rig-plan.json`, and lets you add or remove later. See [`skills/anime-story-reel/references/rig-decision.md`](./skills/anime-story-reel/references/rig-decision.md).
 - `npx skills add` supports a pinned tag URL for reproducible installs, same as any other skill repo.
 
 ## Attribution

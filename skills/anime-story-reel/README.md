@@ -25,11 +25,12 @@ The result is an MP4 with editable source, made from a short story rather than a
 
 ```
 0  Inventory     list every character and scene, choose a source for each
+0.5 Rig choice   ask per character: make a standee + bind a skeleton? all/partial/add/remove
 1  Models        only if something must be generated: gateway / local / host tool
 2  Prompts       the user describes freely; the agent writes the image prompt
-3  Assets        generate → show → approve → redo; cut out background characters
+3  Assets        generate → show → approve → redo; cut out backgrounds; make standees for bound characters
 4  Project       motion steps 1–3: requirements → brief → scaffold → style frames
-5  Animation     tier A layered animation, tier B svg-live2d refinement
+5  Animation     tier A for unbound characters, tier B svg-live2d for bound ones
 6  Finish        motion steps 5–8: sound → workspace preview → export → QA
 ```
 
@@ -63,7 +64,9 @@ Configuration lives in `rig-lite.json`; the schema and self-check list are in [`
 
 When one character needs more expressive motion, the approved image is passed to `svg-live2d`: six-view split, vector redraw, `rig.config.js` anchors and timelines, test poses, occlusion review. Coordinates are estimated from the image, so the test-pose frames must be shown and approved before the final render.
 
-Tier B is optional and only refines a character; the scene stays in tier A. Both tiers can coexist: render the whole film in A, refine selected characters in B, swap the refined layers back, and preview again.
+Tier B is optional and only refines a character; the scene stays in tier A. At the start of every film the agent asks you **which characters get a standee and a skeleton**, recorded in `qa/rig-plan.json` — choose all, a subset, or add/remove later. Only characters with `bind: true` enter tier B; the rest use tier A frame animation. The decision criteria and how to change it are in [`references/rig-decision.md`](./references/rig-decision.md).
+
+Both tiers can coexist: render the whole film in A, refine selected characters in B, swap the refined layers back, and preview again.
 
 ---
 
@@ -116,6 +119,9 @@ The agent inventories the assets, configures a model if needed, shows every gene
 
 **Do I need an image model if I already have character art?**
 No. If every character and scene is a local file, steps 1–2 are skipped and no model is called. Background removal still needs `rembg` (or an explicit model-edit fallback).
+
+**When should a character get a skeleton?**
+Every film asks you per character; nothing is assumed. Bind when the character recurs, stays on screen for a long take, moves through a continuous camera, needs full-body acting, multiple expressions or physically swaying hair/clothes. Use frame animation when the film is short, cuts hard, lives in close-ups, or only needs a mouth/eye/hand tweak. Deriving close-ups from a standee only works when the standee is high-resolution and cleanly layered — shot-specific expressions and lighting still look better drawn per shot. See [`references/rig-decision.md`](./references/rig-decision.md).
 
 **Why not generate the whole story as video directly?**
 Image models give better character design and composition per shot; video models drift in identity and detail. This skill uses stills for the look and code animation for controlled motion.
