@@ -2,15 +2,15 @@
 
 ## 前置检查
 
-B 档首次使用前，先确认 svg-live2d 已安装：
+本 bundle 已自带 `svg-live2d`，与本 Skill 同级。进 B 档前先确认：
 
 ```bash
-# 技能通常并排安装；<S> 是本 Skill 的 scripts/ 目录
+# <S> 是本 Skill 的 scripts/ 目录
 ls <S>/../../svg-live2d/SKILL.md 2>/dev/null
 ```
 
 - 存在：按下面流程走。
-- 不存在：**停下来问用户是否安装**，给出从 `https://github.com/YYY-ZSJ/svg-live2d.git` 只复制 `svg-live2d/` 子目录到 Agent 的 skills 目录（与本 Skill 同级）的做法。不要擅自下载、复制或改它的仓库。
+- 不存在：说明 bundle 不完整，告诉用户重装本仓库，不要擅自下载或复制别的仓库。
 - 它的 `scripts/*.py` 需要 Python 与 Pillow/NumPy；Windows 便携运行库在 `svg-live2d.cmd`，Linux 下直接用 Python/Node 命令。
 
 ## 和 A 档的衔接

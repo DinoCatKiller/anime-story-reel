@@ -13,8 +13,9 @@
 | [`anime-story-reel`](./skills/anime-story-reel/README.md) | Entry point. Inventories assets, configures the image model, runs the approval loop, picks an animation tier, and drives the whole pipeline | Always |
 | [`gpt-image-2`](./skills/gpt-image-2/README.md) | Text-to-image and image-to-image through a gateway, a local OpenAI-compatible server, or the host's own image tool | When any character or scene is generated |
 | [`motion-showreel`](./skills/motion-showreel/README.md) | Project scaffold, style frames, code animation, preview, export and technical QA | Always |
+| [`svg-live2d`](./skills/svg-live2d/SKILL.md) | Tier B vector rigging: split a standee into editable layers, bind it, test poses and export MP4/GIF | When tier B is used |
 
-[`svg-live2d`](https://github.com/YYY-ZSJ/svg-live2d) is optional and **not bundled**: tier B vector rig refinement stops and asks for it only when you pick that path.
+[`svg-live2d`](./skills/svg-live2d/SKILL.md) is **bundled** at `skills/svg-live2d/`. Tier B needs no separate install; its Python scripts only need Python with Pillow/NumPy.
 
 ## How they fit together
 
@@ -24,7 +25,7 @@ story
        ├─ gpt-image-2      generate / edit characters and scenes
        ├─ rembg (local)    cut out background characters
        ├─ motion-showreel  scaffold → style frames → timeline → preview → MP4
-       └─ svg-live2d       optional tier B rig refinement
+       └─ svg-live2d       bundled tier B rig refinement
 ```
 
 `anime-story-reel` does not reimplement image generation or rendering. It adds the production layer between a story and the two skills that do those jobs, plus the rule that matters most here: **every model-generated image and every cutout is shown to you and waits for approval before the pipeline continues.**
@@ -39,7 +40,7 @@ The full workflow, hard rules and QA gates live in [`skills/anime-story-reel/SKI
   - a local OpenAI-compatible server (explicit base URL required), or
   - the host agent's own image tool
 - Optional: `rembg` with Python 3.11–3.13 for local cutout
-- Optional: [`svg-live2d`](https://github.com/YYY-ZSJ/svg-live2d) for tier B
+- Bundled: `svg-live2d` for tier B (its Python scripts need Python with Pillow/NumPy)
 
 If every character and scene is a local file, no image model is needed — except when you choose to bind a character that has no standee; that standee is generated with the image model only after you approve it.
 
@@ -76,7 +77,7 @@ Then ask for a story short:
 
 - API keys go into `.gateway.env`, which is git-ignored. They are never written into `brief.md`, `models.json` or chat.
 - Generated images and cutouts are versioned as `v1`, `v2`, … in `<project>/qa/approvals.jsonl`.
-- `svg-live2d` is never downloaded or copied without permission; tier B asks first.
+- `svg-live2d` ships in this pack; tier B no longer stops to ask for installation.
 - Tier B is opt-in per character: every film asks which characters get a standee and a skeleton, records it in `qa/rig-plan.json`, and lets you add or remove later. See [`skills/anime-story-reel/references/rig-decision.md`](./skills/anime-story-reel/references/rig-decision.md).
 - `npx skills add` supports a pinned tag URL for reproducible installs, same as any other skill repo.
 

@@ -14,7 +14,7 @@
 |---|---|---|
 | Characters & scenes | [`gpt-image-2`](../gpt-image-2/README.md) | Source inventory, prompt writing, approval loop, versioning |
 | Cutout | local `rembg` | `isnet-anime` workflow, install check, white/black edge review |
-| Motion | `motion-showreel` + optional [`svg-live2d`](https://github.com/YYY-ZSJ/svg-live2d) | Two tiers: layered image animation, or vector rig refinement |
+| Motion | `motion-showreel` + bundled [`svg-live2d`](../svg-live2d/SKILL.md) | Two tiers: layered image animation, or vector rig refinement |
 | Delivery | [`motion-showreel`](../motion-showreel/README.md) | Preview → export → technical QA, plus asset provenance |
 
 The result is an MP4 with editable source, made from a short story rather than a template.
@@ -75,7 +75,7 @@ Both tiers can coexist: render the whole film in A, refine selected characters i
 - An agent that can read `SKILL.md` and run Node scripts
 - [`gpt-image-2`](../gpt-image-2/README.md) for gateway/local generation (skip it when all assets are local or the host image tool is used)
 - [`motion-showreel`](../motion-showreel/README.md) for the project, preview and export
-- Optional: [`svg-live2d`](https://github.com/YYY-ZSJ/svg-live2d) for tier B
+- Bundled: [`svg-live2d`](../svg-live2d/SKILL.md) for tier B (Python + Pillow/NumPy for its scripts)
 - Optional: `rembg` with Python 3.11–3.13 for local cutout
 
 Image models can be:
@@ -101,11 +101,11 @@ npx skills add <owner>/anime-story-reel -s anime-story-reel
 npx skills add <owner>/anime-story-reel -s gpt-image-2
 npx skills add <owner>/anime-story-reel -s motion-showreel
 
-# optional: tier B refinement
-# https://github.com/YYY-ZSJ/svg-live2d
+# tier B refinement ships in this pack
+npx skills add <owner>/anime-story-reel -s svg-live2d
 ```
 
-If your agent does not support the `skills` CLI, clone this repository and copy `skills/*` into your agent's skills directory (for example `.claude/skills/`), keeping the three folders side by side.
+If your agent does not support the `skills` CLI, clone this repository and copy `skills/*` into your agent's skills directory (for example `.claude/skills/`), keeping the four folders side by side.
 
 Then ask for a story short, for example:
 
@@ -129,8 +129,8 @@ Image models give better character design and composition per shot; video models
 **Can I use a local model?**
 Yes. `model-config.js add --kind local` requires an explicit `--base-url`; it will not silently point at the OpenAI cloud.
 
-**What if `svg-live2d` is missing?**
-Tier B stops and asks. It never downloads or copies that repository without permission.
+**Does tier B need a separate install?**
+No. `svg-live2d` is bundled alongside this skill. Only its Python scripts need Python with Pillow/NumPy; if the folder is missing, reinstall this pack.
 
 **Where are approvals stored?**
 In `<project>/qa/approvals.jsonl`, one JSON line per verdict, with stage, name, image path, iteration and feedback.

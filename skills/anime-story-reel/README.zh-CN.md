@@ -14,7 +14,7 @@
 |---|---|---|
 | 人物与场景 | [`gpt-image-2`](../gpt-image-2/README.md) | 素材盘点、提示词撰写、出图审批、版本记录 |
 | 抠图 | 本地 `rembg` | `isnet-anime` 流程、安装检测、白底/黑底边缘验收 |
-| 动画 | `motion-showreel` + 可选 [`svg-live2d`](https://github.com/YYY-ZSJ/svg-live2d) | 两档动画：分层图片动画 / 矢量绑骨精修 |
+| 动画 | `motion-showreel` + 已打包 [`svg-live2d`](../svg-live2d/SKILL.md) | 两档动画：分层图片动画 / 矢量绑骨精修 |
 | 成片 | [`motion-showreel`](../motion-showreel/README.md) | 预览 → 导出 → 技术检查，以及素材来源清单 |
 
 最终得到一支 MP4 + 可编辑源码，而不是套模板的拼贴。
@@ -75,7 +75,7 @@ B 档是可选的，只精修角色，场景仍留在 A 档。每片开场会逐
 - 能读 `SKILL.md`、能运行 Node 脚本的 Agent
 - [`gpt-image-2`](../gpt-image-2/README.md)：网关/本地出图时需要；全部素材是本地或使用宿主图像工具时不需要
 - [`motion-showreel`](../motion-showreel/README.md)：项目、预览、导出
-- 可选：[`svg-live2d`](https://github.com/YYY-ZSJ/svg-live2d)：B 档
+- 已打包：[`svg-live2d`](../svg-live2d/SKILL.md)：B 档（其 Python 脚本需要 Pillow/NumPy）
 - 可选：`rembg` + Python 3.11–3.13：本地抠图
 
 出图模型支持三种：
@@ -101,11 +101,11 @@ npx skills add <owner>/anime-story-reel -s anime-story-reel
 npx skills add <owner>/anime-story-reel -s gpt-image-2
 npx skills add <owner>/anime-story-reel -s motion-showreel
 
-# 可选：B 档精修
-# https://github.com/YYY-ZSJ/svg-live2d
+# B 档精修已随包提供
+npx skills add <owner>/anime-story-reel -s svg-live2d
 ```
 
-如果你的 Agent 不支持 `skills` CLI，直接 clone 本仓库，把 `skills/*` 复制到 Agent 的 skills 目录（例如 `.claude/skills/`），三个目录保持同级。
+如果你的 Agent 不支持 `skills` CLI，直接 clone 本仓库，把 `skills/*` 复制到 Agent 的 skills 目录（例如 `.claude/skills/`），四个目录保持同级。
 
 然后直接说需求，例如：
 
@@ -129,8 +129,8 @@ Agent 会先盘点素材、按需配置模型、逐张展示生成结果，确�
 **能用本地模型吗？**
 可以。`model-config.js add --kind local` 必须显式提供 `--base-url`，不会偷偷指向 OpenAI 云端。
 
-**没装 `svg-live2d` 怎么办？**
-B 档会停下来询问，不会擅自下载或复制那个仓库。
+**B 档还要另行安装 `svg-live2d` 吗？**
+不用。它已随包提供；只有它的 Python 脚本需要 Pillow/NumPy。目录缺失请重装本仓库。
 
 **审批记录在哪？**
 `<project>/qa/approvals.jsonl`，每行一条 JSON，包含阶段、名称、图片路径、版本号和反馈。
