@@ -1,0 +1,14 @@
+{
+  "name": "anime-story-reel",
+  "version": "0.1.0",
+  "category": "Animation / Character Video",
+  "description": "Turn a story into an anime-style short film: source characters and scenes from local files, a gateway/local model, or the host image tool; approve every generated image and cutout; animate with either a fast layered-image tier or a fine-grained svg-live2d vector rig tier; then render and QA through motion-showreel. Every model-generated image is shown to the user and must be approved before continuing.",
+  "compat": [
+    "claude-code",
+    "claude-ai",
+    "cursor",
+    "codex-cli",
+    "gemini-cli",
+    "opencode"
+  ]
+}
